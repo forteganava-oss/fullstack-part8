@@ -125,7 +125,11 @@ const typeDefs = /* GraphQL */ `
       author: String!,
       published: Int,
       genres: [String],
-       ): Book
+       ): Book,
+    editAuthor(
+      name: String!,
+      born: Int!,
+    ): Author
   }
 `;
 
@@ -152,6 +156,12 @@ const resolvers = {
       const book = {...args, id: uuid()}
       books = books.concat(book)
       return book
+    },
+    editAuthor: (root,args) => {
+      const author = authors.find(author => author.name === args.name)
+      const editedAuthor = {...author, born: args.born}
+      authors = authors.concat(editedAuthor)
+      return editedAuthor
     }
   }
 };

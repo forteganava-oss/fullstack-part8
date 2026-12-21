@@ -159,9 +159,9 @@ const resolvers = {
     },
     editAuthor: (root,args) => {
       const author = authors.find(author => author.name === args.name)
-      const editedAuthor = {...author, born: args.born}
-      authors = authors.concat(editedAuthor)
-      return editedAuthor
+      if (!author) return null
+      author.born = args.born
+      return author
     }
   }
 };

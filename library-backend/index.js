@@ -1,5 +1,5 @@
-const { ApolloServer } = require("@apollo/server")
-const { startStandaloneServer } = require("@apollo/server/standalone")
+const { ApolloServer } = require("@apollo/server");
+const { startStandaloneServer } = require("@apollo/server/standalone");
 
 let authors = [
   {
@@ -25,7 +25,7 @@ let authors = [
     name: "Sandi Metz", // birthyear not known
     id: "afa5b6f3-344d-11e9-a414-719c6709cf3e",
   },
-]
+];
 
 /*
  * Suomi:
@@ -91,7 +91,7 @@ let books = [
     id: "afa5de04-344d-11e9-a414-719c6709cf3e",
     genres: ["classic", "revolution"],
   },
-]
+];
 
 /*
   you can remove the placeholder query once your first one has been implemented 
@@ -99,40 +99,48 @@ let books = [
 
 const typeDefs = /* GraphQL */ `
   type Book {
-    title: String!,
-    published: Int,
-    author: String!,
-    genres: [String!],
-    id: ID!,
+    title: String!
+    published: Int
+    author: String!
+    genres: [String!]
+    id: ID!
   }
   type Author {
-    name: String!,
-    born: Int,
-    id: ID!,
+    name: String!
+    born: Int
+    id: ID!
+    bookCount: Int
   }
-  
+
   type Query {
-    bookCount: Int!,
-    authorCount: Int!,
+    bookCount: Int!
+    authorCount: Int!
     allBooks: [Book!]!
+    allAuthors: [Author!]
   }
-`
+`;
 
 const resolvers = {
   Query: {
     bookCount: () => books.length,
     authorCount: () => authors.length,
     allBooks: () => books,
+    allAuthors: () => authors,
   },
-}
+  Author: {
+    bookCount: (root) => (
+      books.filter((book) => book.author === root.name).length
+    ),
+  },
+};
 
 const server = new ApolloServer({
   typeDefs,
   resolvers,
-})
+});
 
 startStandaloneServer(server, {
   listen: { port: 4000 },
 }).then(({ url }) => {
-  console.log(`Server ready at ${url}`)
-})
+  console.log(`Server ready at ${url}`);
+});

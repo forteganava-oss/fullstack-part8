@@ -18,6 +18,7 @@ const Authors = (props) => {
   const authors = result.data.allAuthors
   const changeBirthYear = async (event) => {
     event.preventDefault()
+    if (!name) return
     const authorExist = authors.some(a => a.name === name)
     if (!authorExist) {
       setName('Not existing author')
@@ -52,9 +53,13 @@ const Authors = (props) => {
         <h2>Set birthyear</h2>
         <form onSubmit={changeBirthYear}>
           <div>
-            <label>
-          name <input type='text'   value={name} onChange={(e) => setName(e.target.value)}/>
-         </label>
+            <label htmlFor='names'>name</label>
+           <select name='names' value={name} onChange={(e) => setName(e.target.value)}  >
+            {authors.map((a) => (
+              <option key={a.id} value={a.name}>{a.name}</option>
+            ))}
+           </select>
+         
           </div>
          <div>
           <label>

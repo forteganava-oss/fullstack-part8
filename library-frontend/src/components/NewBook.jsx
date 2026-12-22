@@ -20,7 +20,7 @@ const NewBook = (props) => {
   const submit = async (event) => {
     event.preventDefault()
 
-    createBook({variables: {title,published: Number(published),author,genres}})
+    await createBook({variables: {title,published: Number(published),author,genres}})
 
     setTitle('')
     setPublished('')
@@ -38,35 +38,45 @@ const NewBook = (props) => {
     <div>
       <form onSubmit={submit}>
         <div>
-          title
-          <input
+          <label>title
+            <input
             value={title}
             onChange={({ target }) => setTitle(target.value)}
           />
+          </label>
+          
         </div>
         <div>
-          author
+          <label>
+            author
           <input
             value={author}
             onChange={({ target }) => setAuthor(target.value)}
           />
+          </label>
         </div>
         <div>
-          published
-          <input
+          <label>
+            published
+            <input
             type="number"
             value={published}
             onChange={({ target }) => setPublished(target.value)}
           />
+          </label>
+                    
         </div>
         <div>
-          <input
+          <label>
+            <input
             value={genre}
             onChange={({ target }) => setGenre(target.value)}
           />
           <button onClick={addGenre} type="button">
             add genre
           </button>
+          </label>
+          
         </div>
         <div>genres: {genres.join(' ')}</div>
         <button type="submit">create book</button>

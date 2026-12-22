@@ -1,15 +1,33 @@
 
 import { useQuery } from '@apollo/client/react'
-import { ALL_AUTHORS } from '../queries'
+import { ALL_AUTHORS, UPDATE_AUTHOR } from '../queries'
+import { useMutation } from '@apollo/client/react'
+import { useState } from 'react';
 const Authors = (props) => {
   const result = useQuery(ALL_AUTHORS)
+  const [name, setName ] = useState('')
+  const [year, setYear] = useState(1900)
+  const [ editAuthor ] = useMutation(UPDATE_AUTHOR, {
+    refetchQueries: [{query: ALL_AUTHORS}]
+  })
   
   if (!props.show) {
     return null
   }
   if (result.loading) { return <div>loading data...</div>}
   const authors = result.data.allAuthors
+  const changeBirthYear = async (event) => {
+    event.preventDefault()
+    const authorExist = authors.some(a => a.name === name)
+    if (!authorExist) {
+      setName('Not existing author')
+      return 
+    }
+    await editAuthor({variables: {name,born: Number(year)}})
+    setName('')
+    setYear(1900)
 
+  }
   
   return (
     <div>
@@ -30,6 +48,24 @@ const Authors = (props) => {
           ))}
         </tbody>
       </table>
+      <div>
+        <h2>Set birthyear</h2>
+        <form onSubmit={changeBirthYear}>
+          <div>
+            <label>
+          name <input type='text'   value={name} onChange={(e) => setName(e.target.value)}/>
+         </label>
+          </div>
+         <div>
+          <label>
+          born <input type='number' value={year} onChange={(e) => setYear(e.target.value)}/>
+         </label>
+         </div>
+         <button type='submit'>update author</button>
+         
+      </form>
+      </div>
+      
     </div>
   )
 }

@@ -159,7 +159,7 @@ const resolvers = {
     const newAuthor = {
       name: args.author,
       id: uuid(),
-      // born queda undefined (null en GraphQL) hasta que se edite
+      
     };
     authors = authors.concat(newAuthor);
   }
@@ -170,8 +170,9 @@ const resolvers = {
     editAuthor: (root,args) => {
       const author = authors.find(author => author.name === args.name)
       if (!author) return null
-      author.born = args.born
-      return author
+      const updatedAuthor = {...author, born: args.born}
+      authors = authors.map(a => a.name === author.name ? updatedAuthor : a)
+      return updatedAuthor
     }
   }
 };

@@ -38,5 +38,17 @@ export const CREATE_BOOK = gql`
         id
     }
   }
+`
+export const UPDATE_AUTHOR = gql`
+    mutation editAuthor (
+        $name: String!
+        $born: Int!
+    ) {
+        editAuthor(name: $name, born: $born ) {
+         name
+         born
+         id
+        }
+    }
 
 `

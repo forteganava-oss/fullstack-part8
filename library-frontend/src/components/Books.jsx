@@ -1,17 +1,7 @@
-import { gql } from "@apollo/client";
+import { ALL_BOOKS } from '../queries'
 import { useQuery } from "@apollo/client/react";
 
-const ALL_BOOKS = gql`
- query {
-   allBooks {
-     author
-     title
-     published
-     id
-   }
- }
 
-`
 const Books = (props) => {
   const result = useQuery(ALL_BOOKS)
   if (!props.show) {

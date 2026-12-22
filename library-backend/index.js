@@ -140,7 +140,7 @@ const resolvers = {
     allBooks: (root, args) => {
       let newFilter = books;
       if (args.genre)
-        newFilter = books.filter((book) => book.genres.includes(args.genre));
+        newFilter = newFilter.filter((book) => book.genres.includes(args.genre));
       if (args.author)
         newFilter = newFilter.filter((book) => book.author === args.author);
       return newFilter;
@@ -153,6 +153,16 @@ const resolvers = {
   },
   Mutation: {
     addBook: (root,args) => {
+      const authorExists = authors.some((a) => a.name === args.author);
+
+  if (!authorExists) {
+    const newAuthor = {
+      name: args.author,
+      id: uuid(),
+      // born queda undefined (null en GraphQL) hasta que se edite
+    };
+    authors = authors.concat(newAuthor);
+  }
       const book = {...args, id: uuid()}
       books = books.concat(book)
       return book

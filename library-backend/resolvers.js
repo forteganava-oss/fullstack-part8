@@ -1,7 +1,7 @@
 const { v1: uuid } = require("uuid");
 const Book = require('./models/book')
 const Author = require('./models/author');
-const { UniqueArgumentDefinitionNamesRule } = require("graphql");
+const { UniqueArgumentDefinitionNamesRule, GraphQLError } = require("graphql");
 
     
 const resolvers = {
@@ -25,7 +25,7 @@ const resolvers = {
         filter.author = author._id
       }
       if (args.bookCount) {
-        
+
       }
       return Book.find(filter).populate('author')
     },
@@ -39,6 +39,14 @@ const resolvers = {
   },
   Mutation: {
     addBook: async (root, args) => {
+      if (args.author.length < 5 || args.book.title.length < 5) {
+        throw new GraphQLError('Author or Title name must be at least 5 characters long', {
+          extensions: {
+            code: 'BAD_BOOK_INPUT',
+            invalidArgs: args.author,
+          }
+        })
+      } 
       let author = await Author.findOne({ name: args.author})
 
       if (!author) {
@@ -52,7 +60,14 @@ const resolvers = {
     },
     editAuthor: async (root, args) => {
       const author = await Author.findOne({name: args.name})
-      if (!author) return null;
+      if (!author) {
+        throw new GraphQLError('Author not found', {
+          extensions: {
+            code: BAD_AUTHOR_INPUT,
+            invalidArgs: args.name,
+          }
+        })
+      }
       author.born = args.born
       return author.save()
     },

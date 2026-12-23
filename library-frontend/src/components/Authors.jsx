@@ -25,7 +25,7 @@ const Authors = (props) => {
       setName('Not existing author')
       return 
     }
-    await editAuthor({variables: {name,born: Number(year)}})
+    await editAuthor({variables: {name, setBornTo: Number(year)}})
     setName('')
     setYear(1900)
 

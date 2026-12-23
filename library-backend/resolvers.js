@@ -1,7 +1,7 @@
 const Book = require('./models/book')
 const Author = require('./models/author');
-const { UniqueArgumentDefinitionNamesRule, GraphQLError } = require("graphql");
-const User = require('./models/users')
+const { GraphQLError } = require("graphql");
+const User = require('./models/user')
 const jwt = require('jsonwebtoken')
 
     
@@ -18,10 +18,10 @@ const resolvers = {
         filter.published = args.published
       }
       if (args.genre) {
-        filter.genre = args.genre
+        filter.genres = args.genre
       }
       if (args.author) {
-        const author = Author.findOne({name: args.author})
+        const author = await Author.findOne({name: args.author})
         if (!author) {return []}
         filter.author = author._id
       }
@@ -52,7 +52,7 @@ const resolvers = {
          }
         })
       }
-      if (args.author.length < 5 || args.book.title.length < 5) {
+      if (args.author.length < 5 || args.title.length < 5) {
         throw new GraphQLError('Author or Title name must be at least 5 characters long', {
           extensions: {
             code: 'BAD_BOOK_INPUT',
@@ -81,19 +81,15 @@ const resolvers = {
         })
       }
       const author = await Author.findOne({name: args.name})
-      if (!author) {
-        throw new GraphQLError('Author not found', {
-          extensions: {
-            code: BAD_AUTHOR_INPUT,
-            invalidArgs: args.name,
-          }
-        })
-      }
-      author.born = args.born
+      if (!author) return null
+      author.born = args.setBornTo
       return author.save()
     },
     createUser: async (root,args) => {
-      const user = new User({ username: args.username })
+      const user = new User({
+        username: args.username,
+        favoriteGenre: args.favoriteGenre,
+      })
       return user.save()
       .catch(error => {
         throw new GraphQLError(`Creating the user failed: ${error.message}`, {
@@ -120,7 +116,16 @@ const resolvers = {
       }
       
       return {value: jwt.sign(userForToken, process.env.JWT_SECRET)}
-    }
+    },
+    _resetDatabase: async () => {
+      if (process.env.NODE_ENV !== 'test') {
+        throw new GraphQLError('_resetDatabase is only available in test mode')
+      }
+      await Author.deleteMany({})
+      await Book.deleteMany({})
+      await User.deleteMany({})
+      return true
+    },
   },
 };
 

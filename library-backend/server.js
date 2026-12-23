@@ -3,7 +3,7 @@ const { startStandaloneServer } = require("@apollo/server/standalone")
 const jwt = require('jsonwebtoken')
 const  typeDefs = require('./schema')
 const resolvers = require('./resolvers')
-const User = require('./models/users')
+const User = require('./models/user')
 
 const getUserFromAuthHeader = async (auth) => {
   if (!auth || !auth.startsWith(('Bearer '))) {

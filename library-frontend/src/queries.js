@@ -42,9 +42,9 @@ export const CREATE_BOOK = gql`
 export const UPDATE_AUTHOR = gql`
     mutation editAuthor (
         $name: String!
-        $born: Int!
+        $setBornTo: Int!
     ) {
-        editAuthor(name: $name, born: $born ) {
+        editAuthor(name: $name, setBornTo: $setBornTo ) {
          name
          born
          id

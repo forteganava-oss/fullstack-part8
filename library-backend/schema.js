@@ -37,7 +37,7 @@ const typeDefs = /* GraphQL */ `
        ): Book
     editAuthor(
       name: String!
-      born: Int!
+      setBornTo: Int!
     ): Author
     createUser(
       username: String!
@@ -47,6 +47,7 @@ const typeDefs = /* GraphQL */ `
       username: String!
       password: String!
     ) : Token
+    _resetDatabase: Boolean
   }
 `;
 

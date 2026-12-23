@@ -3,6 +3,7 @@ import { useQuery } from '@apollo/client/react'
 import { ALL_AUTHORS, UPDATE_AUTHOR } from '../queries'
 import { useMutation } from '@apollo/client/react'
 import { useState } from 'react';
+
 const Authors = (props) => {
   const result = useQuery(ALL_AUTHORS)
   const [name, setName ] = useState('')

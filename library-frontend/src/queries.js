@@ -3,7 +3,12 @@ import { gql } from '@apollo/client'
 export const ALL_BOOKS = gql`
  query {
    allBooks {
-     author
+     author {
+      name 
+      born 
+      bookCount
+      id
+     }
      title
      published
      id
@@ -51,4 +56,11 @@ export const UPDATE_AUTHOR = gql`
         }
     }
 
+`
+export const LOGIN = gql`
+  mutation login($username: String!, $password: String!) {
+    login(username: $username, password: $password)  {
+      value
+    }
+  }
 `

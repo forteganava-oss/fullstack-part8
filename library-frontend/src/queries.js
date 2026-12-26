@@ -1,8 +1,8 @@
 import { gql } from '@apollo/client'
 
 export const ALL_BOOKS = gql`
- query {
-   allBooks {
+ query findBooks ($author: String, $genre: String, $published: Int){
+   allBooks (  genre: $genre,author: $author, published: $published){
      author {
       name 
       born 
@@ -11,10 +11,10 @@ export const ALL_BOOKS = gql`
      }
      title
      published
+     genres
      id
    }
  }
-
 `
 
 export const ALL_AUTHORS = gql`

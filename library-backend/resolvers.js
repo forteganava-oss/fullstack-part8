@@ -39,7 +39,7 @@ const resolvers = {
   },
   Author: {
     bookCount: (root) =>
-      Book.countDocuments({author: root._id})
+      Book.collection.countDocuments({author: root._id})
   },
   Mutation: {
     addBook: async (root, args,context) => {

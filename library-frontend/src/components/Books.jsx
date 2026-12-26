@@ -1,16 +1,30 @@
+import { useState } from 'react';
 import { ALL_BOOKS } from '../queries'
 import { useQuery } from "@apollo/client/react";
 
 
 const Books = (props) => {
-  const result = useQuery(ALL_BOOKS)
+  const [genre,setGenre] = useState(null)
+  const result = useQuery(ALL_BOOKS, {
+    variables: {genre}
+  })
+  const allBooksResult = useQuery(ALL_BOOKS)
   if (!props.show) {
     return null
   }
+  
   if (result.loading) {return <div>loading...</div>}
+  if (result.error) {
+    return <div role="alert">Could not load books: {result.error.message}</div>
+  }
+  if (!result.data) {
+    return <div>Books query returned no data.</div>
+  }
   
   const books = result.data.allBooks
-
+  const booksForGenres = allBooksResult.data.allBooks
+  const allGenres = [...new Set(booksForGenres.flatMap(book => book.genres))]
+  
   return (
     <div>
       <h2>books</h2>
@@ -31,6 +45,12 @@ const Books = (props) => {
           ))}
         </tbody>
       </table>
+      <div>
+        {allGenres.map((genre) => (
+          <button key={genre} onClick={()=> setGenre(genre)}>{genre}</button>
+        ))}
+        <button onClick={() => setGenre(null)}>All genres</button>
+      </div>
     </div>
   )
 }

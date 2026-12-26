@@ -16,6 +16,9 @@ const Authors = (props) => {
     return null
   }
   if (result.loading) { return <div>loading data...</div>}
+  if (result.error) {
+    return <div>Error en ALL_AUTHORS: {result.error.message}</div>
+  }
   const authors = result.data.allAuthors
   const changeBirthYear = async (event) => {
     event.preventDefault()

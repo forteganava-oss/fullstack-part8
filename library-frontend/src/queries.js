@@ -46,7 +46,9 @@ export const CREATE_BOOK = gql`
   ) {
     addBook(title: $title,author: $author, published: $published, genres: $genres) {
         title
-        author
+        author {
+          name
+        }
         published
         genres
         id

@@ -6,36 +6,41 @@ const LoginForm = (props) => {
     
     const [userName, setUserName] = useState('')
     const [password, setPassword] = useState('')
+    const [loginError, setLoginError] = useState('')
     
-    const [login] = useMutation(LOGIN, {
-        onCompleted: (data) => { 
+    const [login, { loading }] = useMutation(LOGIN)
+
+    if (!props.show) return null
+
+    const submit = async (e) => {
+        e.preventDefault()
+        setLoginError('')
+        try {
+            const { data } = await login({variables: {username: userName, password}})
             const token = data.login.value
             props.setToken(token)
             localStorage.setItem('books-user-token', token)
-
-        },
-        onError: (error) => {
-            console.log(error.message)
+            await props.onLogin()
+        } catch (error) {
+            setLoginError(error.message)
         }
-    })
-    if (!props.show) return null
-    const submit = (e) => {
-        e.preventDefault()
-        login({variables: {userName, password}})
     }
 
     return (
         <div>
             <form onSubmit={submit}>
                 <div>
-                    username <input value={userName} onChange={(e) => 
+                    <label htmlFor="username">username</label>
+                    <input id="username" value={userName} onChange={(e) => 
                         setUserName(e.target.value)
                     }/>
                 </div>
                 <div>
-                    password, <input type='password' value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <label htmlFor="password">password</label>
+                    <input id="password" type='password' value={password} onChange={(e) => setPassword(e.target.value)}/>
                 </div>
-                <button type='submit'>login</button>
+                <button type='submit' disabled={loading}>login</button>
+                {loginError && <div role="alert">login failed: {loginError}</div>}
             </form>
         </div>
     )

@@ -5,10 +5,7 @@ import { useQuery } from "@apollo/client/react";
 
 const Books = (props) => {
   const [genre,setGenre] = useState(null)
-  const result = useQuery(ALL_BOOKS, {
-    variables: {genre}
-  })
-  const allBooksResult = useQuery(ALL_BOOKS)
+  const result = useQuery(ALL_BOOKS)
   if (!props.show) {
     return null
   }
@@ -21,13 +18,16 @@ const Books = (props) => {
     return <div>Books query returned no data.</div>
   }
   
-  const books = result.data.allBooks
-  const booksForGenres = allBooksResult.data.allBooks
-  const allGenres = [...new Set(booksForGenres.flatMap(book => book.genres))]
+  const allBooks = result.data.allBooks
+  const books = genre
+    ? allBooks.filter((book) => book.genres.includes(genre))
+    : allBooks
+  const allGenres = [...new Set(allBooks.flatMap((book) => book.genres))]
   
   return (
     <div>
       <h2>books</h2>
+      {genre && <div><span>in genre</span> {genre}</div>}
 
       <table>
         <tbody>
@@ -49,7 +49,7 @@ const Books = (props) => {
         {allGenres.map((genre) => (
           <button key={genre} style={{ margin: 2, borderRadius: 3 }} onClick={() => setGenre(genre)}>{genre}</button>
         ))}
-        <button onClick={() => setGenre(null)}>All genres</button>
+        <button onClick={() => setGenre(null)}>all genres</button>
       </div>
     </div>
   )

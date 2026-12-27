@@ -8,6 +8,7 @@ const Authors = (props) => {
   const result = useQuery(ALL_AUTHORS)
   const [name, setName ] = useState('')
   const [year, setYear] = useState(1900)
+  const [mutationError, setMutationError] = useState('')
   const token = localStorage.getItem('books-user-token')
   const [ editAuthor ] = useMutation(UPDATE_AUTHOR, {
     refetchQueries: [{query: ALL_AUTHORS}]
@@ -29,9 +30,14 @@ const Authors = (props) => {
       setName('Not existing author')
       return 
     }
-    await editAuthor({variables: {name, setBornTo: Number(year)}})
-    setName('')
-    setYear(1900)
+    try {
+      await editAuthor({variables: {name, setBornTo: Number(year)}})
+      setMutationError('')
+      setName('')
+      setYear(1900)
+    } catch (error) {
+      setMutationError(error.message)
+    }
 
   }
   
@@ -59,8 +65,8 @@ const Authors = (props) => {
         <h2>Set birthyear</h2>
         <form onSubmit={changeBirthYear}>
           <div>
-            <label htmlFor='names'>name</label>
-           <select name='names' value={name} onChange={(e) => setName(e.target.value)}  >
+            <label htmlFor='name'>name</label>
+           <select id='name' name='name' value={name} onChange={(e) => setName(e.target.value)}  >
             {authors.map((a) => (
               <option key={a.id} value={a.name}>{a.name}</option>
             ))}
@@ -73,6 +79,7 @@ const Authors = (props) => {
          </label>
          </div>
          <button type='submit'>update author</button>
+         {mutationError && <div role="alert">{mutationError}</div>}
           </form>
         </div>)
        

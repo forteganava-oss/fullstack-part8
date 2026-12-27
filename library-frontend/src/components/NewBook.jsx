@@ -8,6 +8,7 @@ const NewBook = (props) => {
   const [published, setPublished] = useState('')
   const [genre, setGenre] = useState('')
   const [genres, setGenres] = useState([])
+  const [mutationError, setMutationError] = useState('')
 
   const [ createBook ] = useMutation(CREATE_BOOK, {
     refetchQueries: [{query: ALL_BOOKS}, {query: ALL_AUTHORS}]
@@ -20,13 +21,17 @@ const NewBook = (props) => {
   const submit = async (event) => {
     event.preventDefault()
 
-    await createBook({variables: {title,published: Number(published),author,genres}})
-
-    setTitle('')
-    setPublished('')
-    setAuthor('')
-    setGenres([])
-    setGenre('')
+    try {
+      await createBook({variables: {title,published: Number(published),author,genres}})
+      setMutationError('')
+      setTitle('')
+      setPublished('')
+      setAuthor('')
+      setGenres([])
+      setGenre('')
+    } catch (error) {
+      setMutationError(error.message)
+    }
   }
 
   const addGenre = () => {
@@ -67,19 +72,19 @@ const NewBook = (props) => {
                     
         </div>
         <div>
-          <label>
+          <label htmlFor="genre">genre</label>
             <input
+            id="genre"
             value={genre}
             onChange={({ target }) => setGenre(target.value)}
           />
           <button onClick={addGenre} type="button">
             add genre
           </button>
-          </label>
-          
         </div>
         <div>genres: {genres.join(' ')}</div>
         <button type="submit">create book</button>
+        {mutationError && <div role="alert">{mutationError}</div>}
       </form>
     </div>
   )

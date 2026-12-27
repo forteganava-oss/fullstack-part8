@@ -12,9 +12,13 @@ const App = () => {
   const client = useApolloClient()
   const onLogOut = () => {
     setToken(null)
-    localStorage.clear()
+    localStorage.removeItem('books-user-token')
+    setPage('authors')
     client.resetStore()
-    
+  }
+  const onLogin = () => {
+    setPage('authors')
+    return client.resetStore()
   }
 
   return (
@@ -22,9 +26,9 @@ const App = () => {
       <div>
         <button onClick={() => setPage('authors')}>authors</button>
         <button onClick={() => setPage('books')}>books</button>
-        <button disabled={!token} onClick={() => setPage('add')}>add book</button>
-        <button disabled={!token} onClick={ () => setPage('recommended')}>recommended</button> 
-        { token ? <button onClick={onLogOut}>logout</button> : <button onClick={()=> setPage('login')}>login</button>}
+        {token && <button onClick={() => setPage('add')}>add book</button>}
+        {token && <button onClick={() => setPage('recommended')}>recommend</button>}
+        {token ? <button onClick={onLogOut}>logout</button> : <button onClick={() => setPage('login')}>login</button>}
       </div>
 
       <Authors show={page === 'authors'} />
@@ -33,7 +37,7 @@ const App = () => {
 
       <NewBook show={page === 'add'} />
       <Recommended show={page === 'recommended'} />
-      <LoginForm show={page === 'login'} setToken={setToken} />
+      <LoginForm show={page === 'login'} setToken={setToken} onLogin={onLogin} />
     </div>
   )
 }

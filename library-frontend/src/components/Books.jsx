@@ -47,7 +47,7 @@ const Books = (props) => {
       </table>
       <div>
         {allGenres.map((genre) => (
-          <button key={genre} onClick={()=> setGenre(genre)}>{genre}</button>
+          <button key={genre} style={{ margin: 2, borderRadius: 3 }} onClick={() => setGenre(genre)}>{genre}</button>
         ))}
         <button onClick={() => setGenre(null)}>All genres</button>
       </div>

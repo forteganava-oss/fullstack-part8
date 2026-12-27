@@ -8,6 +8,7 @@ const Authors = (props) => {
   const result = useQuery(ALL_AUTHORS)
   const [name, setName ] = useState('')
   const [year, setYear] = useState(1900)
+  const token = localStorage.getItem('books-user-token')
   const [ editAuthor ] = useMutation(UPDATE_AUTHOR, {
     refetchQueries: [{query: ALL_AUTHORS}]
   })
@@ -53,6 +54,7 @@ const Authors = (props) => {
           ))}
         </tbody>
       </table>
+      {token && (
       <div>
         <h2>Set birthyear</h2>
         <form onSubmit={changeBirthYear}>
@@ -63,19 +65,25 @@ const Authors = (props) => {
               <option key={a.id} value={a.name}>{a.name}</option>
             ))}
            </select>
+           </div>
          
-          </div>
          <div>
           <label>
           born <input type='number' value={year} onChange={(e) => setYear(e.target.value)}/>
          </label>
          </div>
          <button type='submit'>update author</button>
-         
-      </form>
-      </div>
+          </form>
+        </div>)
+       
+       
+
+      }
       
-    </div>
+       </div>  
+          
+         
+      
   )
 }
 

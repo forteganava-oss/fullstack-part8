@@ -16,6 +16,15 @@ export const ALL_BOOKS = gql`
    }
  }
 `
+export const me = gql`
+ query {
+  me {
+    username
+    favoriteGenre
+    id
+  }
+ }
+ `
 
 export const ALL_AUTHORS = gql`
     query {

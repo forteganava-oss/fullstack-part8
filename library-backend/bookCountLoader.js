@@ -2,7 +2,7 @@ const Book = require('./models/book');
 const DataLoader = require('dataloader');
 
 const batchBookCounts = async (authorsIds) => {
-    const counts = Book.aggregate([
+    const counts = await Book.aggregate([
         { $match: {author: { $in: authorsIds}}},
         { $group: {_id: '$author', count: {$sum: 1}}}     
     ])

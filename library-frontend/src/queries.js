@@ -9,7 +9,7 @@ const BOOK_DETAILS = gql`
     }
     title
     published
-    genred
+    genres
     id
   }
   

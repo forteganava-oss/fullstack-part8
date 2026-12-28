@@ -9,6 +9,7 @@ const {
   initialBooks,
   initialAuthors,
 } = require('./test_helper')
+const createBookCountLoader = require('../library-backend/bookCountLoader')
 
 let server
 
@@ -122,6 +123,32 @@ describe('allBooks', () => {
 })
 
 describe('allAuthors', () => {
+  test('returns the correct book count for each author', async () => {
+    const response = await server.executeOperation(
+      {
+        query: `{
+          allAuthors {
+            name
+            bookCount
+          }
+        }`,
+      },
+      { contextValue: { bookCountLoader: createBookCountLoader() } },
+    )
+
+    const result = response.body.singleResult
+    assert.strictEqual(result.errors, undefined)
+
+    const expectedCounts = initialBooks.reduce((counts, book) => {
+      counts[book.authorName] = (counts[book.authorName] || 0) + 1
+      return counts
+    }, {})
+
+    for (const author of result.data.allAuthors) {
+      assert.strictEqual(author.bookCount, expectedCounts[author.name] || 0)
+    }
+  })
+
   test('returns all authors with correct fields', async () => {
     const response = await server.executeOperation({
       query: `{

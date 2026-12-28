@@ -1,20 +1,26 @@
 import { gql } from '@apollo/client'
-
+const BOOK_DETAILS = gql`
+  fragment BookDetails on Book {
+    author {
+      name
+      born
+      bookCount
+      id
+    }
+    title
+    published
+    genred
+    id
+  }
+  
+`
 export const ALL_BOOKS = gql`
  query findBooks ($author: String, $genre: String, $published: Int){
    allBooks (  genre: $genre,author: $author, published: $published){
-     author {
-      name 
-      born 
-      bookCount
-      id
-     }
-     title
-     published
-     genres
-     id
+     ...BookDetails
    }
  }
+ ${BOOK_DETAILS}
 `
 export const me = gql`
  query {
@@ -74,4 +80,13 @@ export const LOGIN = gql`
       value
     }
   }
+`
+
+export const BOOK_ADDED = gql`
+ subscription {
+  bookAdded {
+    ...BookDetails
+  }
+ }
+ ${BOOK_DETAILS}
 `

@@ -1,11 +1,18 @@
 import { useState } from 'react';
-import { ALL_BOOKS } from '../queries'
-import { useQuery } from "@apollo/client/react";
+import { ALL_BOOKS,BOOK_ADDED } from '../queries'
+import { useQuery,useSubscription } from "@apollo/client/react";
 
 
 const Books = (props) => {
   const [genre,setGenre] = useState(null)
   const result = useQuery(ALL_BOOKS)
+  useSubscription(BOOK_ADDED, {
+    onData: ({data}) => {
+      
+      const addedBook = data.data.bookAdded
+      window.alert(`${addedBook.title} added`)
+    }
+  })
   if (!props.show) {
     return null
   }
